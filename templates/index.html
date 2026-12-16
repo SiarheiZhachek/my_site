@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+<title>KavaМайстар — ремонт и обслуживание кофемашин</title>
+<meta name="description" content="Ремонт кофемашин De'Longhi, Philips, Saeco, Jura и других. Диагностика бесплатно, гарантия 120 дней. Выезд по городу бесплатно.">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('theme');
+      var dark = saved
+        ? saved === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.add(dark ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+</script>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="logo" aria-label="KavaМайстар — на главную">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="" class="logo__img">
+      <span class="logo__text">Kava<span>Майстар</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как проходит</a>
+      <a href="#about">О мастере</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact" class="nav__cta">Заявка</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
+      <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+      <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <a href="tel:+375296061394" class="header__phone">+375 (29) 606-13-94</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Ремонт и обслуживание кофемашин</p>
+      <h1 class="hero__title">Ваша кофемашина заслуживает <span>второго шанса</span></h1>
+      <p class="hero__subtitle">De'Longhi, Philips, Saeco, Jura, Bosch, Krups и другие. Диагностика на дому или в мастерской, согласование стоимости до начала работ, гарантия на ремонт. Выезд по городу бесплатно, по району — по договорённости.</p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn btn--primary">Оставить заявку</a>
+        <a href="tel:+375296061394" class="btn btn--ghost">+375 (29) 606-13-94</a>
+      </div>
+                  <div class="messengers">
+        <a href="https://t.me/KavaMaistar" class="messenger messenger--tg" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3c-.2-.2-.5-.2-.8-.1L2.9 11.4c-.3.1-.4.4-.4.7s.2.6.5.7l4.9 1.5 1.8 5.7c.1.3.3.5.6.5h.1c.3 0 .6-.2.7-.4l2.6-4.2 4.7 3.4c.2.1.4.2.6.2.1 0 .3 0 .4-.1.3-.2.5-.5.6-.8l3.1-14.5c0-.3 0-.6-.2-.8zM9.3 14.1l-.5 3.4-1.2-4 8.5-5.3-6.8 5.9z"/></svg>
+          <span>Telegram</span>
+        </a>
+        <a href="https://viber.me/375296061394" class="messenger messenger--viber" target="_blank" rel="noopener" aria-label="Написать в Viber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 5.5 4.5 10 10 10s10-4.5 10-10S17.5 2 12 2zm4.5 13.7c-.3.8-1.5 1.4-2.1 1.5-.6.1-1.2 0-1.9-.2-.5-.1-1.1-.3-1.8-.7-3.1-1.4-5.2-4.5-5.4-4.7-.1-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6 1 2.2 1 2.3.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.1.2-.3.4-.4.5-.1.2-.3.4-.1.7.2.4.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.2.1 1.6.8 1.9.9.3.2.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+          <span>Viber</span>
+        </a>
+        <a href="https://wa.me/375296061394" class="messenger messenger--wa" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+      <ul class="hero__badges">
+        <li>Диагностика бесплатно</li>
+        <li>Гарантия на ремонт — от 120 дней</li>
+        <li>Запчасти в наличии</li>
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <img src="{{ url_for('static', filename='images/hero.png') }}" alt="Мастер в перчатках показывает отремонтированную кофемашину Philips" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+  <div class="container">
+    <h2 class="section__title">Что ремонтирую и сколько это стоит</h2>
+    <p class="section__lead">Цены указаны в белорусских рублях и не включают стоимость запчастей. Точная стоимость называется после диагностики и не меняется без вашего согласия.</p>
+
+    <div class="services">
+      <article class="service">
+        <div class="service__head">
+          <h3>Диагностика кофемашины</h3>
+          <span class="service__price">0 р.</span>
+        </div>
+        <p>Полная проверка гидросистемы, заварочного блока, помпы, нагревателя и электроники.</p>
+      </article>
+
+    <article class="service">
+        <div class="service__head">
+          <h3>Обслуживание кофемашин</h3>
+          <span class="service__price">от 170 р.</span>
+        </div>
+        <p>Полное техническое обслуживание: чистка гидросистемы, заварочного блока, удаление накипи и кофейных масел, замена фильтров и уплотнителей. Продлевает срок службы и сохраняет вкус кофе.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Декальцинация</h3>
+          <span class="service__price">от 40 р.</span>
+        </div>
+        <p>Удаление накипи (ТЭН, бойлер, термоблок) при помощи химических составов.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Декофенация</h3>
+          <span class="service__price">от 35 р.</span>
+        </div>
+        <p>Очистка носика и заварочного механизма кофемашины от зерна и кофейных жиров, при помощи спецсредств.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Замена жерновов</h3>
+          <span class="service__price">от 60 р.</span>
+        </div>
+        <p>Если жернова затупились, качество помола снижается. Весь механизм подлежит замене.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Замена или установка фильтра</h3>
+          <span class="service__price">от 30 р.</span>
+        </div>
+        <p>Замена фильтра для фильтрации водопроводной воды от примесей (кальций, магний, хлор, ржавчина и др.). Неисправный фильтр приведёт к засорению термоблока.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Замена ТЭНа</h3>
+          <span class="service__price">от 70 р.</span>
+        </div>
+        <p>ТЭН — элемент кофемашины, отвечающий за процесс нагрева воды до определённой температуры.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Замена уплотнительных колец</h3>
+          <span class="service__price">от 30 р.</span>
+        </div>
+        <p>Уплотнительные кольца отвечают за герметичность, обеспечивают защиту от протекания.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Ремонт гидросистемы</h3>
+          <span class="service__price">от 80 р.</span>
+        </div>
+        <p>Система подачи и нагрева воды.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Замена шлангов</h3>
+          <span class="service__price">от 50 р.</span>
+        </div>
+        <p>Замена шлангов и соединительных элементов для подачи и слива воды.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Чистка или ремонт заварочного блока</h3>
+          <span class="service__price">от 90 р.</span>
+        </div>
+        <p>В заварочном блоке пар или вода проходят через свежемолотые кофейные зёрна.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Замена модуля управления</h3>
+          <span class="service__price">от 90 р.</span>
+        </div>
+        <p>Модуль управления отвечает за запуск программ.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Замена помпы или термоблока</h3>
+          <span class="service__price">от 65 р.</span>
+        </div>
+        <p>Когда машина не набирает воду, громко гудит или не подаёт горячий поток.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Доплата за срочность</h3>
+          <span class="service__price">25 %</span>
+        </div>
+        <p>Согласованное время выполнения сложного ремонта в течение 24 часов.</p>
+      </article>
+
+      <article class="service">
+        <div class="service__head">
+          <h3>Нормо-час работы мастера</h3>
+          <span class="service__price">60 р.</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="brands">
+      <p class="brands__lead">Бренды, с которыми работаю чаще всего:</p>
+      <ul class="brands__list">
+        <li>De'Longhi</li><li>Philips</li><li>Saeco</li><li>Jura</li>
+        <li>Bosch</li><li>Krups</li><li>Melitta</li><li>Kaffit</li><li>Nivona</li>
+      </ul>
+    </div>
+
+    <div class="services__cta">
+      <h3>Не нашли нужную услугу в списке?</h3>
+      <p>Опишите проблему или пришлите фото и модель кофемашины — назову точную стоимость по вашему случаю. Диагностика бесплатна при последующем ремонте.</p>
+      <a href="#contact" class="btn btn--primary">Описать проблему</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="section section--alt" id="process">
+  <div class="container">
+    <h2 class="section__title">Как проходит ремонт — без сюрпризов</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step__num">01</span>
+        <h3>Заявка и диагностика</h3>
+        <p>Позвоните или напишите в мессенджер — достаточно фото и модели. Мастер приедет в удобное время и проведёт диагностику за 30 минут.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">02</span>
+        <h3>Согласование и работа</h3>
+        <p>Называю точную стоимость и срок до начала работ. Запчасти держу в наличии, поэтому ремонт обычно занимает 1–2 дня.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">03</span>
+        <h3>Проверка и гарантия</h3>
+        <p>Объясняю режимы ухода и выдаю гарантию на 120 дней — с чеком и описью работ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about__media">
+      <img src="{{ url_for('static', filename='images/master.png') }}" alt="Сергей — мастер по ремонту кофемашин" loading="lazy">
+    </div>
+    <div class="about__text">
+      <h2 class="section__title">Один мастер — от диагностики до гарантии</h2>
+      <p>Меня зовут Сергей. С 2022 года занимаюсь ремонтом кофемашин и кофеварок: автоматические, рожковые, капсульные и помповые. За это время — более 1000 отремонтированных машин.</p>
+      <p>Работаю лично и без посредников: вы говорите с тем, кто разбирает вашу кофемашину. Подробно объясняю, что случилось, показываю изношенные детали и всегда согласовываю стоимость заранее.</p>
+      <p class="about__sign">Жачек Сергей Александрович — мастер по ремонту кофемашин</p>
+      <ul class="about__features">
+        <li><strong>Гарантия 120 дней</strong><span>На работы и установленные запчасти, с документами.</span></li>
+        <li><strong>Оригинальные запчасти</strong><span>Заварочные блоки, манжеты и помпы в наличии.</span></li>
+        <li><strong>Связь напрямую</strong><span>Телефон, Telegram, WhatsApp и Viber — как вам удобно.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section section--alt" id="gallery">
+  <div class="container">
+    <h2 class="section__title">Работы из мастерской</h2>
+    <p class="section__lead">Каждую машину возвращаю в чистом состоянии — внутри и снаружи.</p>
+    <div class="gallery">
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-1.png') }}" alt="Ремонт кофемашины De'Longhi Dinamica — приготовление эспрессо" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-2.png') }}" alt="Заварное устройство к кофемашине Kaffit" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-3.png') }}" alt="Ремонт кофемашины De'Longhi Magnifica s — декальцинация" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-4.png') }}" alt="Ремонт кофемашины De'Longhi Magnifica Plus — разбор" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-5.png') }}" alt="Ремонт кофемашины Philips/Seco — общий вид" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-6.png') }}" alt="Ремонт кофемашины Philips/Seco — заварное устройство" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-7.png') }}" alt="Ремонт кофемашины Philips/Seco — чистка кофемолки" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="{{ url_for('static', filename='images/work-8.png') }}" alt="Ремонт кофемашины De'Longhi Magnifica Cappuchino — замена пароблока" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section" id="reviews">
+  <div class="container">
+    <h2 class="section__title">Что говорят после ремонта</h2>
+    <div class="reviews">
+      <blockquote class="review">
+        <p>Кофемашина текла под поддон, сервис просил почти половину стоимости новой. Сергей заменил манжеты и клапан за день — работает как прежде.</p>
+        <cite>Ольга, De'Longhi Magnifica</cite>
+      </blockquote>
+      <blockquote class="review">
+        <p>Приехал в тот же вечер, показал, что внутри заварочного блока. Цену назвал заранее и не изменил. Через две недели — тишина и отличный эспрессо.</p>
+        <cite>Андрей, Philips Series 2200</cite>
+      </blockquote>
+      <blockquote class="review">
+        <p>Обратилась по совету подруги: убрали накипь, научили уходу. Машина снова набирает воду и не гудит. Спасибо за подробные объяснения!</p>
+        <cite>Марина, Bosch VeroStyle</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / FORM ===== -->
+<section class="section section--alt" id="contact">
+  <div class="container contact">
+    <div class="contact__info">
+      <h2 class="section__title">Оставьте заявку — перезвоню и запишу на ремонт</h2>
+      <p>Заполните форму, и я свяжусь с вами в течение 15 минут в рабочее время. Укажите модель кофемашины и что случилось — так я сразу назову ориентировочную стоимость.</p>
+      <ul class="contact__list">
+        <li>Диагностика бесплатно при последующем ремонте</li>
+        <li>Стоимость согласовывается до начала работ</li>
+        <li>Гарантия на ремонт — 120 дней</li>
+      </ul>
+      <p class="contact__or">Или позвоните сами — ежедневно с 9:00 до 21:00</p>
+      <a href="tel:+375296061394" class="contact__phone">+375 (29) 606-13-94</a>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <label class="form__field">
+        <span>Ваше имя *</span>
+        <input type="text" name="name" required placeholder="Как к вам обращаться">
+      </label>
+      <label class="form__field">
+        <span>Телефон *</span>
+        <div class="phone-field">
+          <span class="phone-field__prefix">+375</span>
+          <input
+            type="tel"
+            name="phone"
+            required
+            inputmode="numeric"
+            autocomplete="tel"
+            placeholder="(__) ___-__-__"
+           >
+        </div>
+      </label>
+      <label class="form__field">
+        <span>Модель кофемашины</span>
+        <input type="text" name="model" placeholder="Например, De'Longhi Magnifica">
+      </label>
+      <label class="form__field">
+        <span>Что случилось?</span>
+        <textarea name="message" rows="4" placeholder="Опишите проблему"></textarea>
+      </label>
+      <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+      <p class="form__note">
+        Нажимая кнопку, вы соглашаетесь с
+        <a href="terms.html" target="_blank" rel="noopener">Пользовательским соглашением</a>
+        и
+        <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.
+      </p>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="cta">
+  <div class="container">
+    <h2>Кофемашина не работает? Позвоните — починим</h2>
+    <p>Отвечу на вопросы, назову ориентировочную стоимость по фото и запишу на удобное время визита.</p>
+    <a href="tel:+375296061394" class="cta__phone">+375 (29) 606-13-94</a>
+    <p class="cta__hours">Ежедневно с 9:00 до 21:00 · Выезд по городу и району</p>
+    <p class="cta__messengers">Быстрый ответ в мессенджерах:</p>
+    <div class="messengers messengers--cta">
+      <a href="https://t.me/KavaMaistar" class="messenger messenger--tg" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3c-.2-.2-.5-.2-.8-.1L2.9 11.4c-.3.1-.4.4-.4.7s.2.6.5.7l4.9 1.5 1.8 5.7c.1.3.3.5.6.5h.1c.3 0 .6-.2.7-.4l2.6-4.2 4.7 3.4c.2.1.4.2.6.2.1 0 .3 0 .4-.1.3-.2.5-.5.6-.8l3.1-14.5c0-.3 0-.6-.2-.8zM9.3 14.1l-.5 3.4-1.2-4 8.5-5.3-6.8 5.9z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a href="https://wa.me/375296061394" class="messenger messenger--wa" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://viber.me/375296061394" class="messenger messenger--viber" target="_blank" rel="noopener" aria-label="Написать в Viber">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 5.5 4.5 10 10 10s10-4.5 10-10S17.5 2 12 2zm4.5 13.7c-.3.8-1.5 1.4-2.1 1.5-.6.1-1.2 0-1.9-.2-.5-.1-1.1-.3-1.8-.7-3.1-1.4-5.2-4.5-5.4-4.7-.1-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6 1 2.2 1 2.3.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.1.2-.3.4-.4.5-.1.2-.3.4-.1.7.2.4.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.2.1 1.6.8 1.9.9.3.2.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        <span>Viber</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#" class="footer__logo" aria-label="KavaМайстар — наверх">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="" class="footer__logo-img">
+      <span class="footer__logo-text">Kava<span>Майстар</span></span>
+    </a>
+    <span>© 2026 KavaМайстар</span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="terms.html">Пользовательское соглашение</a>
+    <span>Жачек Сергей Александрович · Ремонт кофемашин</span>
+    <a href="tel:+375296061394">+375 (29) 606-13-94</a>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
